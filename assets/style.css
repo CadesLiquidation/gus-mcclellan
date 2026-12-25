@@ -213,3 +213,66 @@
     #reviews-grid .card > p:first-child { color:var(--ink); }
     .card.extra { display:none; }
     .cards.expanded .card.extra { display:block; }
+
+    /* ===== Merry Christmas popup — Dec 25, 2026 only, remove after =====
+       Homepage only. JS gate in index.html auto-offs after
+       Fri Dec 25, 2026 11:59pm CT. Snow sits behind the text. */
+    .xmas-popup-backdrop { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:16px; background:rgba(3,26,43,.68); backdrop-filter:blur(3px); opacity:0; transition:opacity .35s ease; }
+    .xmas-popup-backdrop[hidden] { display:none; }
+    .xmas-popup-backdrop.is-open { opacity:1; }
+    .xmas-popup { position:relative; overflow:hidden; isolation:isolate; width:min(440px,100%); max-height:calc(100dvh - 32px); overflow-y:auto; text-align:center; color:#f7f3e8; background:linear-gradient(160deg,#0e3d2c 0%,#0a2b20 55%,#073b64 130%); border:1px solid rgba(238,181,74,.65); border-radius:20px; box-shadow:0 24px 64px rgba(0,0,0,.45); padding:52px 30px 30px; transform:translateY(14px) scale(.98); transition:transform .35s ease; }
+    .xmas-popup-backdrop.is-open .xmas-popup { transform:none; }
+    .xmas-popup::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22130%22%20height%3D%22130%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2224%22%20r%3D%221.1%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2210%22%20r%3D%221.0%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2258%22%20r%3D%221.2%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2288%22%20r%3D%221.0%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22112%22%20r%3D%221.1%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2264%22%20r%3D%220.9%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2295%22%20r%3D%221.0%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2245%22%20r%3D%220.9%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.4%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22190%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2240%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2220%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22165%22%20cy%3D%2290%22%20r%3D%222.0%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22130%22%20r%3D%221.7%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22160%22%20r%3D%221.9%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%22175%22%20r%3D%221.5%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%2275%22%20r%3D%221.6%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22140%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%3C%2Fsvg%3E");
+      background-size:130px 130px,190px 190px; background-position:0 0,0 0; animation:xmas-snow-fall 40s linear infinite; }
+    .xmas-popup > * { position:relative; z-index:1; }
+    .xmas-popup-lights { position:absolute; top:0; left:14px; right:14px; height:40px; z-index:1; pointer-events:none; }
+    .xmas-popup-lights svg { position:absolute; inset:0; width:100%; height:100%; }
+    .xmas-popup-lights .bulb { position:absolute; width:10px; height:14px; margin-left:-5px; border-radius:50% 50% 50% 50% / 42% 42% 62% 62%; box-shadow:0 0 10px 2px currentColor; animation:xmas-twinkle 1.6s ease-in-out infinite alternate; }
+    .xmas-popup-lights .bulb::before { content:""; position:absolute; top:-5px; left:50%; transform:translateX(-50%); width:5px; height:6px; border-radius:2px; background:#123528; }
+    @keyframes xmas-twinkle { from { opacity:.55; } to { opacity:1; } }
+    .xmas-popup-close { position:absolute; top:10px; right:10px; z-index:2; width:40px; height:40px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; }
+    .xmas-popup-close:hover { background:rgba(255,255,255,.2); }
+    .xmas-popup .xmas-popup-eyebrow { margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+    .xmas-popup h2 { margin:0 0 8px; font-size:clamp(2.5rem,11vw,3.4rem); color:#fff; text-shadow:0 1px 10px rgba(5,20,40,.55); }
+    .xmas-popup .xmas-popup-from { margin:0 0 16px; font-family:"Newsreader",serif; font-style:italic; font-size:1.2rem; color:#d9f4ff; }
+    .xmas-popup p { color:#e4f0e8; }
+    .xmas-popup-thanks { margin:0 0 24px; font-size:1.02rem; }
+    .xmas-popup-actions { display:grid; gap:12px; }
+    .xmas-popup-actions .btn { width:100%; }
+    .xmas-popup-actions .btn.primary { background:#8e2f32; color:#fff; }
+    .xmas-popup-actions .btn.primary:hover { background:#a83a3e; }
+    body.xmas-popup-open { overflow:hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-popup-backdrop, .xmas-popup { transition:none; }
+      .xmas-popup::before, .xmas-popup-lights .bulb { animation:none; }
+    }
+
+    /* ===== Santa sleigh fly-across — Dec 25, 2026 only, remove after =====
+       Injected by the popup script in index.html when the popup closes.
+       Crosses the upper screen once, then removes itself. */
+    .santa-flyby { position:fixed; top:5vh; left:0; z-index:300; width:min(660px,96vw); pointer-events:none; will-change:transform; animation:santa-fly 6.2s linear forwards; filter:drop-shadow(0 6px 14px rgba(3,26,43,.5)) drop-shadow(0 0 10px rgba(238,181,74,.35)); }
+    .santa-flyby svg { display:block; width:100%; height:auto; overflow:visible; }
+    @keyframes santa-fly {
+      0% { transform:translate(-108%, 30px) rotate(-2deg); }
+      20% { transform:translate(-58vw, -4px) rotate(1deg); }
+      40% { transform:translate(-18vw, 16px) rotate(-1deg); }
+      60% { transform:translate(22vw, -6px) rotate(1deg); }
+      80% { transform:translate(62vw, 14px) rotate(-1deg); }
+      100% { transform:translate(106vw, -10px) rotate(2deg); }
+    }
+    .santa-deer-bob, .santa-sleigh-bob { animation:santa-bob 1.1s ease-in-out infinite alternate; }
+    .santa-sleigh-bob { animation-delay:-.4s; }
+    @keyframes santa-bob { from { transform:translateY(-4px) rotate(-.6deg); } to { transform:translateY(4px) rotate(.6deg); } }
+    .santa-leg { transform-box:fill-box; animation:santa-gallop .55s ease-in-out infinite alternate; }
+    .santa-leg-front { transform-origin:30% 2%; }
+    .santa-leg-hind { transform-origin:70% 2%; }
+    .santa-leg-b { animation-delay:-.27s; }
+    @keyframes santa-gallop { from { transform:rotate(27deg); } to { transform:rotate(-30deg); } }
+    .santa-nose-glow { animation:santa-nose-pulse 1s ease-in-out infinite alternate; }
+    @keyframes santa-nose-pulse { from { opacity:.25; } to { opacity:.6; } }
+    .santa-sparkle { transform-box:fill-box; transform-origin:center; animation:santa-twinkle .9s ease-in-out infinite alternate; }
+    @keyframes santa-twinkle { from { opacity:.25; transform:scale(.55) rotate(0deg); } to { opacity:1; transform:scale(1.15) rotate(25deg); } }
+    .santa-snowdot { animation:santa-snowdrift 1.6s ease-in-out infinite alternate; }
+    @keyframes santa-snowdrift { from { opacity:.35; transform:translateY(-3px); } to { opacity:.95; transform:translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .santa-flyby { display:none; } }
