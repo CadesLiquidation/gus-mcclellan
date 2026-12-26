@@ -276,3 +276,42 @@
     .santa-snowdot { animation:santa-snowdrift 1.6s ease-in-out infinite alternate; }
     @keyframes santa-snowdrift { from { opacity:.35; transform:translateY(-3px); } to { opacity:.95; transform:translateY(5px); } }
     @media (prefers-reduced-motion: reduce) { .santa-flyby { display:none; } }
+
+    /* ===== Winter Getaway countdown + New Year 2026/27 — remove in January =====
+       Chip: Dec 26-31, 2026. Band: Dec 29-31, 2026 (gold/black).
+       Popup: Jan 1, 2027 only (green/blue/gold), fireworks on close.
+       All date gates are JS in index.html; elements ship hidden. */
+    .holiday .wg-countdown { display:inline-flex; align-items:center; gap:8px; margin:0 0 18px; padding:8px 16px; border:1px solid rgba(238,181,74,.75); border-radius:999px; background:rgba(0,0,0,.32); color:#f5cf7d; font-size:.95rem; font-weight:800; letter-spacing:.02em; }
+    .holiday .wg-countdown[hidden] { display:none; }
+    .holiday .wg-countdown::before { content:""; width:8px; height:8px; border-radius:50%; background:#eeb54a; box-shadow:0 0 8px 1px rgba(238,181,74,.8); }
+    .ny-band { background:linear-gradient(135deg,#17130a 0%,#000000 60%,#1d180c 100%); color:#f5cf7d; border-top:3px solid #eeb54a; border-bottom:3px solid #eeb54a; margin:32px 0 -32px; position:relative; z-index:1; }
+    .ny-band[hidden] { display:none; }
+    .ny-band-inner { text-align:center; padding:26px 0 24px; }
+    .ny-band-title { margin:0 0 6px; font-family:"Newsreader",serif; font-size:clamp(1.9rem,6vw,2.8rem); font-weight:650; line-height:1.05; letter-spacing:.01em; color:#eeb54a; text-shadow:0 0 18px rgba(238,181,74,.35); }
+    .ny-band-sub { margin:0; color:#e8dcc0; font-size:1.02rem; }
+    .ny-popup-backdrop { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:16px; background:rgba(3,26,43,.68); backdrop-filter:blur(3px); opacity:0; transition:opacity .35s ease; }
+    .ny-popup-backdrop[hidden] { display:none; }
+    .ny-popup-backdrop.is-open { opacity:1; }
+    .ny-popup { position:relative; overflow:hidden; isolation:isolate; width:min(440px,100%); max-height:calc(100dvh - 32px); overflow-y:auto; text-align:center; color:#f7f3e8; background:linear-gradient(160deg,#073b64 0%,#0a2b20 62%,#0e3d2c 115%); border:1px solid rgba(238,181,74,.75); border-radius:20px; box-shadow:0 24px 64px rgba(0,0,0,.45); padding:52px 30px 30px; transform:translateY(14px) scale(.98); transition:transform .35s ease; }
+    .ny-popup-backdrop.is-open .ny-popup { transform:none; }
+    .ny-popup > * { position:relative; z-index:1; }
+    .ny-popup-sparks { position:absolute; top:0; left:14px; right:14px; height:44px; z-index:1; pointer-events:none; }
+    .ny-popup-sparks span { position:absolute; width:7px; height:7px; margin-left:-3px; border-radius:50%; box-shadow:0 0 10px 2px currentColor; animation:xmas-twinkle 1.6s ease-in-out infinite alternate; }
+    .ny-popup-close { position:absolute; top:10px; right:10px; z-index:2; width:40px; height:40px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; }
+    .ny-popup-close:hover { background:rgba(255,255,255,.2); }
+    .ny-popup .ny-popup-eyebrow { margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+    .ny-popup h2 { margin:0 0 8px; font-size:clamp(2.5rem,11vw,3.4rem); color:#fff; text-shadow:0 1px 10px rgba(5,20,40,.55); }
+    .ny-popup .ny-popup-from { margin:0 0 16px; font-family:"Newsreader",serif; font-style:italic; font-size:1.2rem; color:#d9f4ff; }
+    .ny-popup p { color:#e4f0e8; }
+    .ny-popup-thanks { margin:0 0 24px; font-size:1.02rem; }
+    .ny-popup-actions { display:grid; gap:12px; }
+    .ny-popup-actions .btn { width:100%; }
+    .ny-popup-actions .btn.primary { background:#eeb54a; color:#2a1e05; }
+    .ny-popup-actions .btn.primary:hover { background:#f5cf7d; }
+    body.ny-popup-open { overflow:hidden; }
+    .ny-fireworks { position:fixed; inset:0; z-index:300; pointer-events:none; }
+    @media (prefers-reduced-motion: reduce) {
+      .ny-popup-backdrop, .ny-popup { transition:none; }
+      .ny-popup-sparks span { animation:none; }
+      .ny-fireworks { display:none; }
+    }
