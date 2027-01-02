@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,650&display=swap" rel="stylesheet">
   <title>Gus McClellan | Green Hyundai, Springfield, IL</title>
-  <link rel="stylesheet" href="assets/style.css?v=17">
+  <link rel="stylesheet" href="assets/style.css?v=18">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,26 +97,6 @@
         <p class="ny-band-sub">Wishing you a happy, healthy 2027 &mdash; from Gus at Green Hyundai.</p>
       </div>
     </div>
-
-    <!-- Winter Getaway 2026 — remove in January -->
-    <section class="holiday" id="winter-getaway" aria-label="Winter Getaway Event">
-      <div class="wrap holiday-grid">
-        <figure class="holiday-art">
-          <img src="assets/winter-getaway-2026.jpg" alt="Winter Getaway Event at Green Hyundai with Gus McClellan — www.gusatgreen.com" width="1206" height="1211" loading="lazy" />
-        </figure>
-        <div class="holiday-copy">
-          <h2>Winter Getaway Event — only 3 more to go!</h2>
-          <p class="wg-countdown" id="wg-countdown" hidden></p>
-          <p>Gus is this close to his year-end goal — only 3 more car deals to reach his goal by December 31. If you're shopping, he'd love your help getting there, and if you know someone who is, send them Gus's way.</p>
-          <p>Hyundai just rolled out <strong>0% APR for 60 months on select vehicles</strong>, with up to 90 days until the first payment for qualified buyers — putting that first payment after Valentine's Day.</p>
-          <p>Today is the last day — if you or someone you know is car shopping, text Gus now and help him finish the year strong. Every referral means a lot.</p>
-          <div class="actions">
-            <a class="btn" href="sms:+12176712520?&amp;body=Hi%20Gus%2C%20I%20saw%20your%20Winter%20Getaway%20post%20—%20what%20do%20you%20have%3F">Text Gus about this deal</a>
-            <a class="btn secondary" href="tel:+12176712520">Call Gus — (217) 671-2520</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="matcher" id="car-match">
       <div class="wrap matcher-grid">
@@ -407,7 +387,7 @@
   <footer>
     <div class="wrap">
       <p><strong>Green Hyundai</strong> — 601 W. Stanford Ave., Springfield, IL 62704 · Sales <a href="tel:+12175251370">(217) 525-1370</a> · Gus direct <a href="tel:+12176712520">(217) 671-2520</a> · Mon–Fri 9:00 AM–7:00 PM, Sat 9:00 AM–6:00 PM, Sun closed. Dealership inventory, prices, incentives, and availability are maintained by Green Hyundai and may change — check <a href="https://www.greenhyundai.com/" target="_blank" rel="noopener">greenhyundai.com</a> for current details.</p>
-      <p>This is Gus McClellan's personal sales page. It is not the official Green Hyundai or Hyundai Motor America website, and it is not affiliated with or endorsed by Hyundai Motor America. Hyundai and Hyundai model names are registered trademarks of Hyundai Motor Company / Hyundai Motor America. All rights reserved. Vehicle photos courtesy of Hyundai Motor America. No prices or inventory are published here — for current inventory, pricing, and offers, see greenhyundai.com. The Winter Getaway graphic is Gus's own post.</p>
+      <p>This is Gus McClellan's personal sales page. It is not the official Green Hyundai or Hyundai Motor America website, and it is not affiliated with or endorsed by Hyundai Motor America. Hyundai and Hyundai model names are registered trademarks of Hyundai Motor Company / Hyundai Motor America. All rights reserved. Vehicle photos courtesy of Hyundai Motor America. No prices or inventory are published here — for current inventory, pricing, and offers, see greenhyundai.com.</p>
             <p><a href="guides/">Car buying guides</a> · <a href="models/">New Hyundai models</a></p>
       <a href="https://www.facebook.com/share/1K6tKdTTzo/?mibextid=wwXIfr" target="_blank" rel="noopener">Gus on Facebook <span aria-hidden="true">↗</span></a>
     </div>
@@ -505,28 +485,14 @@
   <script>
     (function () {
       // Seasonal gates (all Central Time):
-      //  - Winter Getaway countdown chip: Sat Dec 26 - Thu Dec 31, 2026.
-      //    Inclusive count (Dec 31 itself counts): Dec 26 = 6 days left,
-      //    Dec 31 = last day. Hidden before Dec 26 and after Dec 31.
       //  - Happy New Year band: Tue Dec 29 - Thu Dec 31, 2026 only.
       //  - Happy New Year popup: Fri Jan 1, 2027 only, once per visitor,
       //    fireworks on close, no call/text button.
-      var DEC26 = 1798264800 * 1000; // Sat Dec 26, 2026 12:00am CT
       var DEC29 = 1798524000 * 1000; // Tue Dec 29, 2026 12:00am CT
       var JAN1  = 1798783200 * 1000; // Fri Jan 1, 2027 12:00am CT
       var JAN2  = 1798869600 * 1000; // Sat Jan 2, 2027 12:00am CT
       var now = Date.now();
 
-      if (now >= DEC26 && now < JAN1) {
-        var chip = document.getElementById('wg-countdown');
-        if (chip) {
-          var daysLeft = Math.ceil((JAN1 - now) / 86400000);
-          chip.textContent = daysLeft <= 1
-            ? 'Ends today, Dec 31 — last day'
-            : 'Ends Dec 31 — ' + daysLeft + ' days left';
-          chip.hidden = false;
-        }
-      }
       if (now >= DEC29 && now < JAN1) {
         var band = document.getElementById('ny-band');
         if (band) band.hidden = false;
